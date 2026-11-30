@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O Desaparecimento das Seis Bruxas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cutive&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Special+Elite&display=swap">
+<style>
+/* Layout: caderno de investigação em abas, uma coluna estreita, barra de abas fixa embaixo.
+   Rio de 1936: marrom #503025 como cor principal, amarelo do logotipo, latão de carimbo, vermelho de lacre. */
+:root{
+  --brand:#503025; --logo:#ffde59; color-scheme:dark;
+  --surface:#3e251d; --surface-2:#4b2e24; --in-line:#664436;
+  --in-fg:#f4eadd; --in-muted:#cdb6a3; --in-moon:#ffde59; --in-brass:#e2bb5c; --wax:#d0604f; --ok:#7cc79e;
+  --in-on-moon:#3e251d;
+  --display:"Cutive","Courier New",Georgia,serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --stamp:"Special Elite","Courier New",monospace;
+}
+
+/* Fora dos quadros: marrom uniforme em qualquer tema. Dentro: cores do tema. */
+body{--bg:#503025;--fg:#f4eadd;--muted:#dcc7b5;--line:rgba(255,222,89,.35);--brass:#ffde59;--moon:#ffde59;--on-moon:#503025}
+.panel,.woman,.witness,.clue,.concl,.hint,.opt,.chip,textarea,nav.tabs{
+  --fg:var(--in-fg);--muted:var(--in-muted);--line:var(--in-line);--brass:var(--in-brass);--moon:var(--in-moon);--on-moon:var(--in-on-moon);color:var(--fg)}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 var(--body);
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 96px}
+.wrap{max-width:680px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:2rem;font-style:italic}
+h2{font-size:18px}
+h3{font-size:1.15rem}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.stamp{font-family:var(--stamp);text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;color:var(--brass)}
+.muted{color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.stack-lg{display:flex;flex-direction:column;gap:28px}
+
+html,body{overflow-x:clip}
+header.top{background:var(--brand);
+  margin-inline:calc(50% - 50vw);padding:28px max(16px,calc((100vw - 680px)/2),env(safe-area-inset-left,0px)) 22px;
+  display:flex;flex-direction:column;gap:12px}
+header.top .stamp{color:var(--logo);opacity:.85;text-align:center}
+header.top h1{margin:4px 0 2px}
+.logo{display:block;width:100%;max-width:560px;height:auto;margin-inline:auto}
+
+section.tab{padding-block:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px}
+.letter{font-size:1.02rem}
+.letter p+p{margin-top:12px}
+
+.women{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.woman{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.whead{display:flex;gap:12px;align-items:center;margin-bottom:4px}
+.whead>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.foto{width:72px;height:72px;flex:none;border-radius:4px;object-fit:cover;border:1px solid var(--line);filter:sepia(.25)}
+.foto-sm{width:56px;height:56px}
+.gabfoto{margin:0;display:flex;flex-direction:column;gap:8px}
+.gabfoto img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line)}
+.gabfoto figcaption{font-style:italic;text-align:center;color:var(--muted)}
+.woman .nm{font-family:var(--display);font-size:16px}
+.woman .meta{font-family:var(--stamp);font-size:.78rem;color:var(--fg)}
+.woman .last{font-size:.92rem;border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
+
+.witness{background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.witness>button.head{width:100%;text-align:left;background:none;border:0;padding:14px 16px;display:flex;gap:12px;align-items:center;min-width:0}
+.witness .who{flex:1;min-width:0}
+.witness .who b{display:block;font-family:var(--display);font-weight:400;font-size:16px}
+.witness .who span{font-size:.88rem;color:var(--muted)}
+.tag{font-family:var(--stamp);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--brass);color:var(--brass);padding:2px 8px;border-radius:3px;white-space:nowrap}
+.tag.done{border-color:var(--ok);color:var(--ok)}
+.witness .body{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.quote{border-left:3px solid var(--moon);padding-left:14px;font-style:italic}
+.btn{background:var(--moon);color:var(--on-moon);border:0;border-radius:4px;padding:10px 16px;font-family:var(--stamp);letter-spacing:.06em;text-transform:uppercase;font-size:.82rem}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:none;color:var(--fg);border:1px solid var(--line)}
+.btn.wax{background:var(--wax);color:#fff}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--moon);color:var(--on-moon);border-color:var(--moon)}
+.clue{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.clue b{font-family:var(--display);font-weight:400;font-size:1.05rem}
+.clue .src{font-family:var(--stamp);font-size:.72rem;color:var(--brass);text-transform:uppercase;letter-spacing:.08em}
+.clue p{font-size:.95rem}
+.concl{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.concl.locked{border-style:dashed;background:var(--surface-2);color:var(--muted)}
+.concl .dot{width:10px;height:10px;border-radius:50%;margin-top:9px;flex:none;background:var(--ok)}
+.concl.locked .dot{background:var(--line)}
+.msg{font-family:var(--stamp);font-size:.9rem;min-height:1.4em}
+textarea{width:100%;min-height:120px;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:12px;font:inherit;resize:vertical}
+
+.hint{padding:16px;border:1px solid var(--line);border-radius:6px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
+.hint.open{border-color:var(--moon)}
+.seal{display:flex;gap:14px;align-items:center}
+.seal svg{width:52px;height:52px;flex:none}
+
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+legend{font-family:var(--display);font-size:16px;padding:0;margin-bottom:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);cursor:pointer}
+.opt input{margin-top:6px;accent-color:var(--moon)}
+.opt:has(input:checked){border-color:var(--moon);background:var(--surface-2)}
+.gab h3{margin-bottom:6px}
+.gab dl{margin:0;display:flex;flex-direction:column;gap:12px}
+.gab dt{font-family:var(--stamp);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
+.gab dd{margin:2px 0 0}
+
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
+  display:flex;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));z-index:5}
+nav.tabs a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-family:var(--stamp);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:10px 2px;border-radius:4px;min-width:0}
+nav.tabs a[aria-current="page"]{color:var(--on-moon);background:var(--moon)}
+nav.tabs .badge{display:block;font-size:.62rem;opacity:.8;text-transform:none}
+@media (prefers-reduced-motion:no-preference){section.tab{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1><img class="logo" src="logo.png" width="1200" height="260" alt="O desaparecimento das seis bruxas"></h1>
+    <span class="stamp">Rio de Janeiro · agosto de 1936 · caso arquivado</span>
+  </header>
+
+  <section class="tab" id="t-caso" hidden></section>
+  <section class="tab" id="t-depoimentos" hidden></section>
+  <section class="tab" id="t-provas" hidden></section>
+  <section class="tab" id="t-helena" hidden></section>
+  <section class="tab" id="t-solucao" hidden></section>
+</div>
+
+<nav class="tabs" id="nav" aria-label="Seções do caso">
+  <a href="#caso" data-t="caso">Caso</a>
+  <a href="#depoimentos" data-t="depoimentos">Depoimentos</a>
+  <a href="#provas" data-t="provas">Provas</a>
+  <a href="#helena" data-t="helena">Helena</a>
+  <a href="#solucao" data-t="solucao">Solução<span class="badge" id="solbadge"></span></a>
+</nav>
+
+<script>
+const MULHERES=[
+ {n:"Aurora de Alencar",f:"aurora",i:48,b:"Santa Teresa",o:"A mais velha do grupo. Conhecedora de ervas e antigas tradições familiares. Respeitada pelas outras, costumava liderar os encontros.",u:"Foi vista entrando no casarão na noite de 12 de agosto."},
+ {n:"Beatriz Monteiro",f:"beatriz",i:34,b:"Lapa",o:"Costureira, comunicativa, frequentava teatros e cafés. Confeccionava roupas para as outras mulheres.",u:"Deixou seu ateliê sem avisar os clientes."},
+ {n:"Cecília Vasconcelos",f:"cecilia",i:41,b:"Glória",o:"Professora de piano e estudiosa de astrologia. Mantinha diários detalhados.",u:"Deixou uma carta inacabada em sua residência."},
+ {n:"Dolores Ferreira",f:"dolores",i:52,b:"Saúde",o:"Benzedeira e conhecedora de remédios naturais. Reservada, raramente falava do passado.",u:"Sua casa foi encontrada aberta, com o jantar ainda servido."},
+ {n:"Elisa Montenegro",f:"elisa",i:29,b:"Catete",o:"Fotógrafa. Registrava os encontros do grupo e guardava fotografias e documentos.",u:"Algumas fotografias de seu estúdio desapareceram."},
+ {n:"Madalena Duarte",f:"madalena",i:38,b:"Tijuca",o:"Viúva, leitora assídua e responsável por organizar as reuniões.",u:"Enviou um cartão-postal poucos dias antes de desaparecer."}
+];
+const ORD=["Primeira","Segunda","Terceira","Quarta","Quinta","Sexta"];
+const CLUES={
+ caixa:{n:"Caixa de madeira",s:"Carta inicial",d:"Lua crescente entalhada embaixo, as letras “I.L.” e a inscrição: “Quando a última lua desaparecer, a verdade encontrará seu caminho.”"},
+ envelope:{n:"Envelope com endereço",s:"Antônio Ribeiro",d:"Deixado por Aurora com o jornaleiro, para ser entregue só à filha. Traz um endereço escrito à mão."},
+ recortes:{n:"Recortes de jornal",s:"Antônio Ribeiro",d:"(1) Matéria sobre a campanha do Dr. Maurício Teles de Albuquerque contra “curandeiras e feiticeiras”. (2) Aviso pago por ele sobre o desaparecimento de sua esposa, a Sra. Lúcia."},
+ mala:{n:"Mala de Aurora",s:"Antônio Ribeiro",d:"Na noite de 12 de agosto, saiu de casa com uma mala pequena rumo a Santa Teresa. Dias antes, comprou três jornais e perguntou por viagens para o interior."},
+ retalho:{n:"Retalho com monograma “M”",s:"Rosa Carvalho",d:"Pedaço de tecido com um M bordado em fio dourado. Não é bordado de costureira, é bordado de homem rico."},
+ vestidos:{n:"Seis vestidos iguais",s:"Rosa Carvalho",d:"Beatriz pediu seis peças iguais em tamanhos diferentes, para uma viagem, e não podia costurar no próprio ateliê porque “estavam de olho”."},
+ passagem:{n:"Passagem para Petrópolis",s:"Augusto Nascimento",d:"Vista com uma mulher parecida com Cecília, acompanhada de um homem que carregava a mala. Ela perguntou duas vezes sobre paradas antes do destino."},
+ bilhete:{n:"Bilhete da lua",s:"Augusto Nascimento",d:"Papel achado perto da plataforma: “A lua não deve ser seguida, apenas observada”."},
+ receita:{n:"Receita de cidades e datas",s:"Joaquim Moreira",d:"Deixada por Dolores na farmácia. Não é de remédio: é uma lista de cidades e datas, com Petrópolis riscada."},
+ gaze:{n:"Gaze, álcool e remédios",s:"Joaquim Moreira",d:"Dolores comprou uma quantidade incomum e disse que preparava uma viagem longa."},
+ foto:{n:"Fotografia das seis",s:"Margarida Lopes",d:"Seis mulheres de costas, diante de uma porta. No verso: “Nenhuma de nós ficará para trás” e uma lua crescente com as letras I.L."},
+ postais:{n:"Seis cartões-postais",s:"Sebastião Ferreira",d:"Destinos diferentes, todos assinados com uma lua e a palavra “Irmandade”. Madalena: “São para pessoas que precisam saber que ainda estamos vivas”."}
+};
+const TESTEMUNHAS=[
+ {n:"Antônio Ribeiro",foto:"antonio",f:"o jornaleiro",i:56,r:"Conhecia Aurora e entregava jornais perto da casa dela.",
+  q:"Eu conhecia Dona Aurora há bastante tempo. Era uma senhora educada, embora as pessoas falassem coisas horríveis sobre ela. Na semana em que desapareceu, percebi que estava diferente. Comprou três jornais de uma vez e perguntou se havia alguma notícia sobre viagens para o interior. Na noite de 12 de agosto, vi Dona Aurora saindo de casa com uma mala pequena, rumo a Santa Teresa. Reconheci o broche que ela costumava usar. Antes de partir, ela deixou um envelope comigo e pediu que eu só o entregasse para sua filha.",
+  c:["envelope","recortes","mala"]},
+ {n:"Rosa Carvalho",foto:"rosa",f:"a costureira",i:44,r:"Costureira na Lapa, colega de ofício de Beatriz.",
+  q:"Beatriz era uma colega muito querida. Na semana de seu desaparecimento, apareceu com um pedido estranho. Pediu que eu a ajudasse a costurar seis peças iguais, mas em tamanhos diferentes. Disse que eram para uma viagem e que não queria que ninguém soubesse. Contou que não podia costurar no ateliê dela, que estavam de olho. No dia seguinte, voltou para buscar as roupas. Estava nervosa e perguntou se eu acreditava que uma pessoa poderia começar uma vida nova em outro lugar, sem que ninguém a encontrasse. Quando soube que havia desaparecido, encontrei um pequeno pedaço de tecido esquecido entre as coisas dela. Havia uma letra bordada nele: M, em fio dourado. Não era bordado de costureira, era bordado de homem rico.",
+  c:["retalho","vestidos"]},
+ {n:"Augusto Nascimento",foto:"augusto",f:"funcionário da estação",i:49,r:"Ferroviário que conhecia Cecília de suas viagens.",
+  q:"Eu me lembro de Cecília. Era uma mulher bastante séria, sempre carregava livros e uma bolsa marrom. Na manhã de 15 de agosto, vi uma mulher parecida com ela na estação. Estava acompanhada de um homem que carregava uma mala. Ele a tratava com muito respeito, quase como se a protegesse. O destino da passagem era Petrópolis. Lembro disso porque ela perguntou duas vezes se o trem faria alguma parada antes de chegar ao destino. Naquela mesma manhã, encontrei uma pequena folha de papel perto da plataforma. Nela estava escrito: “A lua não deve ser seguida, apenas observada”.",
+  c:["passagem","bilhete"]},
+ {n:"Joaquim Moreira",foto:"joaquim",f:"o farmacêutico",i:61,r:"Tinha uma farmácia na Saúde e conhecia Dolores.",
+  q:"Dona Dolores frequentava minha farmácia há anos. Comprava ervas, álcool e alguns produtos que utilizava em seus preparados. As pessoas diziam que ela fazia feitiços, mas eu nunca vi nada além de receitas tradicionais. Poucos dias antes de desaparecer, comprou uma quantidade incomum de gaze, álcool e medicamentos. Perguntei se estava cuidando de alguém doente. Ela respondeu que estava preparando uma viagem longa. Naquela tarde, deixou comigo uma receita escrita à mão. Não era uma receita de remédio. Era uma lista de nomes de cidades e datas. Reparei que uma das cidades, Petrópolis, estava riscada.",
+  c:["receita","gaze"]},
+ {n:"Margarida Lopes",foto:"margarida",f:"a vizinha",i:53,r:"Morava perto do estúdio de Elisa, no Catete.",
+  q:"Elisa era uma moça muito talentosa. Vivia tirando fotografias de tudo. Na semana em que desapareceu, pediu que eu guardasse uma caixa para ela. Disse que voltaria em poucos dias. Na noite de 17 de agosto, ouvi barulhos vindos do estúdio. Olhei pela janela e vi uma luz acesa, mas não havia ninguém na rua. Pela manhã, a porta estava aberta e a caixa havia desaparecido. Só encontrei uma fotografia caída no chão. Nela apareciam seis mulheres de costas, diante de uma porta. No verso, estava escrito: “Nenhuma de nós ficará para trás”, e embaixo, uma pequena lua crescente com as letras I.L.",
+  c:["foto"]},
+ {n:"Sebastião Ferreira",foto:"sebastiao",f:"o carteiro",i:47,r:"Carteiro da região central, conhecido de Madalena.",
+  q:"Madalena era uma mulher muito educada. Sempre recebia cartas e cartões-postais, mas nunca dizia de quem eram. Em agosto, ela me entregou seis cartões-postais e pediu que fossem enviados em datas diferentes. Achei aquilo estranho, pois todos tinham o mesmo remetente e destinos diferentes. Todos vinham assinados com uma pequena lua e a palavra “Irmandade”. Perguntei se eram para familiares. Ela sorriu e disse: “São para pessoas que precisam saber que ainda estamos vivas”. Nenhum dos cartões foi enviado para o endereço de origem.",
+  c:["postais"]}
+];
+const DEDUCOES=[
+ {k:["vestidos","mala","gaze"],t:"Foi uma partida planejada."},
+ {k:["receita","postais"],t:"Cada uma foi para um destino diferente."},
+ {k:["passagem","receita"],t:"A passagem para Petrópolis era despiste."},
+ {k:["bilhete"],t:"O sobrenatural é encenação."},
+ {k:["foto"],t:"Existe um grupo organizado."},
+ {k:["postais"],t:"Elas ajudam outras pessoas: “ainda estamos vivas”."},
+ {k:["retalho","recortes"],t:"Um homem influente as ameaçava, e a esposa dele também sumiu."}
+];
+const DICAS=[
+ {n:"Leve",t:"Reparem no que as seis pediram às testemunhas. Nada disso foi por acaso."},
+ {n:"Média",t:"Elas não fugiram de alguma coisa sobrenatural. Fugiram de alguém."},
+ {n:"Forte",t:"Procurem quem estava procurando por elas. E quem sentia falta de alguém."}
+];
+const PERGUNTAS=[
+ {id:"quem",q:"Quem ameaçava as seis mulheres?",o:["Madalena Duarte, a organizadora das reuniões","Dr. Maurício Teles de Albuquerque","Tomás, o homem da mala","Uma força sobrenatural ligada à lua"],c:1},
+ {id:"oque",q:"O que as seis mulheres eram, de fato?",o:["Bruxas que fizeram um ritual proibido","Uma seita que raptava pessoas","Uma rede secreta que ajudava mulheres a fugir de violência e casamentos forçados"],c:2},
+ {id:"como",q:"O que aconteceu em agosto de 1936?",o:["Foram levadas à força, uma a uma","Partiram de propósito, em etapas, deixando sinais para parecer sobrenatural","Cada uma fugiu sozinha, sem combinar com as outras"],c:1},
+ {id:"m",q:"A quem pertence o monograma “M” do retalho?",o:["Madalena","Maurício","Monteiro (Beatriz)"],c:1}
+];
+const CARTA="Helena, se você está lendo isto, é porque a verdade precisou ser contada. Não fomos levadas pela lua, minha filha. Nós a usamos. Um homem poderoso quis destruir o que construímos, e escolhemos desaparecer para que ninguém fosse exposto: nem nós, nem as que ajudamos. Guarde este segredo enquanto for preciso. A Irmandade nunca termina; apenas muda de endereço. Com amor, sua mãe, Aurora.";
+const GAB=[
+ ["A verdade","As seis mulheres não eram exatamente bruxas. Formavam uma rede secreta de proteção a mulheres que precisavam fugir de violência, ameaças familiares e casamentos forçados. Na época não existia divórcio: só o desquite, que encerrava a vida em comum e o regime de bens, mas não permitia novo casamento. A mulher desquitada era mal vista e perdia oportunidades de emprego e de vida social."],
+ ["A Irmandade da Lua","O casarão de Santa Teresa servia de ponto de encontro e abrigo temporário. Elas usavam ervas, benzimentos e práticas espirituais, mas também organizavam viagens, documentos e novos endereços para mulheres em perigo."],
+ ["O homem influente","Dr. Maurício Teles de Albuquerque, empresário de prestígio. Sua esposa, Lúcia, fugiu com a ajuda das seis. Ao investigar, ele descobriu a Irmandade e ameaçou denunciar as mulheres, destruir o casarão e revelar a identidade das pessoas que elas ajudavam. As seis decidiram desaparecer antes."],
+ ["Como a partida foi organizada","Em etapas, usando as seis testemunhas como pontos de contato indiretos. A aparência sobrenatural foi alimentada de propósito, com símbolos, bilhetes sobre a lua, luzes acesas e objetos deixados para trás."],
+ ["Retalho com “M”","O M é de Maurício, não de Madalena. É monograma de seda e fio dourado, bordado de homem rico, diferente do trabalho de Beatriz. Descarta Madalena como suspeita."],
+ ["Mala de Aurora","Aurora saiu de casa rumo ao casarão em Santa Teresa, de onde partiu depois."],
+ ["Homem da mala (Cecília)","É Tomás, ex-paciente de Dolores e aliado da Irmandade, que ajudava com bagagens e transporte."],
+ ["Passagem para Petrópolis","É despiste. Na receita de Dolores, Petrópolis está riscada, e Cecília perguntou das paradas porque desceria antes."],
+ ["Seis vestidos iguais","Vestidos de viagem simples, para as mulheres passarem despercebidas. Beatriz pediu ajuda a Rosa porque estava sendo vigiada."],
+ ["I.L. e lua crescente","Assinatura da Irmandade da Lua, presente na caixa de madeira, na fotografia e nos cartões-postais."]
+];
+
+/* ---------- estado ---------- */
+const KEY="seis-bruxas-v1";
+const fresh=()=>({found:["caixa"],met:[],open:null,hints:0,notes:"",unlocked:[],sel:[],msg:"",attempts:0,answers:{},result:"",solved:false,gaveUp:false,confirmGive:false,confirmReset:false});
+let S=fresh();
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const done=()=>S.solved||S.gaveUp;
+const allMet=()=>S.met.length===TESTEMUNHAS.length;
+
+/* ---------- peças ---------- */
+function seal(open){return open
+ ?'<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="none" stroke="var(--ok)" stroke-width="2" stroke-dasharray="4 4"/><path d="M26 12a14 14 0 1 0 0 28a10 10 0 0 1 0-28z" fill="var(--ok)"/></svg>'
+ :'<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="var(--wax)"/><circle cx="26" cy="26" r="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><path d="M26 14a12 12 0 1 0 0 24a8.5 8.5 0 0 1 0-24z" fill="#fff" fill-opacity=".85"/></svg>'}
+
+
+function renderCaso(){
+  $("t-caso").innerHTML=`<div class="stack-lg">
+  <div class="stack"><h2>Carta inicial</h2>
+   <div class="panel letter">
+    <p>Rio de Janeiro, agosto de 1936. Na cidade, circulavam histórias sobre seis mulheres que viviam entre Santa Teresa, Lapa e os arredores do Centro. Eram discretas, independentes e conhecidas por seus conhecimentos sobre ervas, simpatias, benzimentos e práticas espirituais. Algumas pessoas as procuravam em busca de ajuda. Outras as evitavam, chamando-as de feiticeiras. As seis mantinham uma amizade antiga e reuniam-se regularmente em um casarão em Santa Teresa. Ninguém sabia exatamente o que acontecia ali.</p>
+    <p>Até que, em agosto daquele ano, uma sequência de acontecimentos chamou a atenção dos moradores. Primeiro, uma delas deixou de aparecer no trabalho. Depois, outra foi vista embarcando em um bonde com uma mala. Nos dias seguintes, as outras quatro também desapareceram. Em menos de duas semanas, as seis mulheres haviam sumido. Não havia corpos, pedidos de resgate ou explicações oficiais. Apenas objetos abandonados, correspondências incompletas e relatos contraditórios.</p>
+    <p>O caso chegou a ser comentado nos jornais, mas nunca foi solucionado. Entre os pertences encontrados estava uma pequena caixa de madeira, com uma lua crescente entalhada embaixo e as letras “I.L.”, e com a inscrição: “Quando a última lua desaparecer, a verdade encontrará seu caminho.”</p>
+   </div></div>
+  <div class="stack"><h2>As seis desaparecidas</h2><div class="women">${
+   MULHERES.map((m,i)=>`<article class="woman"><div class="whead"><img class="foto" src="fotos/${m.f}.jpg" width="72" height="72" alt="Retrato de ${m.n}"><div><span class="nm">${m.n}</span><span class="meta">${ORD[i]} mulher desaparecida · ${m.i} anos · ${m.b}</span></div></div><p>${m.o}</p><p class="last"><b>Última informação:</b> ${m.u}</p></article>`).join("")}</div></div>
+  <div class="panel stack"><span class="stamp">Como jogar</span>
+   <p>Ouça as seis testemunhas na aba Depoimentos e registre as pistas de cada uma. Na aba Provas, ligue pistas para chegar a conclusões. Se travar, peça uma dica à Helena. A aba Solução só se abre depois que as seis testemunhas forem ouvidas. Aí é hora de fazer sua acusação.</p></div>
+  </div>`;
+}
+
+function renderDep(){
+  const n=S.met.length;
+  $("t-depoimentos").innerHTML=`<div class="stack"><div><h2>As seis testemunhas</h2><p class="muted">${n} de 6 ouvidas.${n===6?" A aba Solução está aberta.":` Faltam ${6-n} para abrir a aba Solução.`}</p></div>${
+  TESTEMUNHAS.map((t,i)=>{const met=S.met.includes(i),op=S.open===i;
+   return `<div class="witness"><button class="head" type="button" data-w="${i}" aria-expanded="${op}">
+     <img class="foto foto-sm" src="fotos/${t.foto}.jpg" width="56" height="56" alt="Retrato de ${t.n}"><div class="who"><b>${t.n}, ${t.f}</b><span>${t.i} anos. ${t.r}</span></div>
+     <span class="tag ${met?"done":""}">${met?"Registrado":"Ouvir"}</span></button>
+    ${op?`<div class="body"><p class="quote">“${t.q}”</p>
+      <div class="btnrow"><button class="btn" type="button" data-reg="${i}" ${met?"disabled":""}>${met?"Pistas já registradas":"Registrar pistas"}</button></div></div>`:""}</div>`}).join("")}</div>`;
+}
+
+function renderProvas(){
+  const found=S.found;
+  const lista=found.map(id=>{const c=CLUES[id];return `<article class="clue"><span class="src">${c.s}</span><b>${c.n}</b><p>${c.d}</p></article>`}).join("");
+  const cadeados=Object.keys(CLUES).length-found.length;
+  const chips=found.map(id=>`<button class="chip" type="button" data-sel="${id}" aria-pressed="${S.sel.includes(id)}">${CLUES[id].n}</button>`).join("");
+  const concl=DEDUCOES.map((d,i)=>S.unlocked.includes(i)
+    ?`<div class="concl"><span class="dot"></span><p>${d.t}</p></div>`
+    :`<div class="concl locked"><span class="dot"></span><p>Conclusão por descobrir (liga ${d.k.length} ${d.k.length>1?"pistas":"pista"})</p></div>`).join("");
+  $("t-provas").innerHTML=`<div class="stack-lg">
+   <div class="stack"><div><h2>Provas</h2><p class="muted">${found.length} de ${Object.keys(CLUES).length} pistas em mãos.${cadeados?` Faltam ${cadeados}: ouça mais testemunhas.`:""}</p></div>${lista}</div>
+   <div class="stack"><div><h2>Ligar pistas</h2><p class="muted">Escolha as pistas que se explicam juntas e teste a ligação.</p></div>
+    <div class="chips">${chips}</div>
+    <div class="btnrow"><button class="btn" type="button" id="testar" ${S.sel.length?"":"disabled"}>Testar ligação</button><button class="btn ghost" type="button" id="limpar" ${S.sel.length?"":"disabled"}>Limpar</button></div>
+    <p class="msg" id="msg" role="status">${S.msg}</p>
+    <div class="stack">${concl}</div></div>
+   <div class="stack"><h2>Anotações</h2><label for="notas" class="muted">Suspeitos, horários, dúvidas. Fica salvo neste aparelho.</label>
+    <textarea id="notas" placeholder="Ex.: quem sabia que Aurora iria para o casarão?"></textarea></div>
+  </div>`;
+  $("notas").value=S.notes;
+}
+
+function renderHelena(){
+  const hs=DICAS.map((d,i)=>{
+    const open=i<S.hints, next=i===S.hints;
+    return `<div class="hint ${open?"open":""}"><span class="stamp">Dica ${d.n}</span>${
+     open?`<p class="quote">“${d.t}”</p>`
+     :`<button class="btn ${next?"":"ghost"}" type="button" data-hint="${i}" ${next?"":"disabled"}>${next?"Pedir dica "+d.n.toLowerCase():"Peça a anterior primeiro"}</button>`}</div>`}).join("");
+  const aberta=done();
+  $("t-helena").innerHTML=`<div class="stack-lg">
+   <div class="stack"><span class="stamp">A filha que sabe o que aconteceu</span><h2>Helena Alencar</h2>
+    <p>23 anos, filha de Aurora. Cresceu ouvindo histórias sobre as seis mulheres e acompanhava a mãe aos encontros no casarão. Na época dos desaparecimentos, recebeu de Aurora uma caixa com documentos e uma carta lacrada. Nunca contou a ninguém o que a carta diz. Sabe que as seis não desapareceram por acaso e que as explicações sobrenaturais não contam toda a história.</p>
+    <p class="muted">Ela responde sem revelar o segredo e só dá dicas em três níveis.</p></div>
+   <div class="stack"><h2>Dicas</h2><p class="muted">${S.hints} de 3 usadas.</p>${hs}</div>
+   <div class="panel seal">${seal(aberta)}<div><b style="font-family:var(--display);font-weight:400">Carta lacrada de Aurora</b><p class="muted">${aberta?"Aberta. Leia na aba Solução.":"Só se abre quando a verdade for encontrada, ou no final do jogo."}</p></div></div>
+  </div>`;
+}
+
+function renderSolucao(){
+  if(done()){
+    $("t-solucao").innerHTML=`<div class="stack-lg">
+     <div class="stack"><span class="stamp">${S.solved?"Caso resolvido":"Gabarito aberto"}</span><h2>${S.solved?"A verdade encontrou seu caminho":"A verdade, por Helena"}</h2>
+      ${S.solved?`<p>Você respondeu certo em ${S.attempts} ${S.attempts>1?"tentativas":"tentativa"} e usou ${S.hints} de 3 dicas.</p>`:""}</div>
+     <figure class="gabfoto"><img src="fotos/seis.jpg" width="1200" height="675" alt="As seis mulheres de costas, lado a lado, diante de uma porta de madeira"><figcaption>“Nenhuma de nós ficará para trás.”</figcaption></figure>
+     <div class="panel stack"><div class="seal">${seal(true)}<span class="stamp">Carta lacrada, agora aberta</span></div><p class="quote">“${CARTA}”</p></div>
+     <div class="gab panel"><dl>${GAB.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join("")}</dl></div>
+     <div class="btnrow">${S.confirmReset
+       ?`<button class="btn wax" type="button" id="reset2">Sim, apagar tudo e recomeçar</button><button class="btn ghost" type="button" id="resetno">Cancelar</button>`
+       :`<button class="btn ghost" type="button" id="reset1">Jogar de novo</button>`}</div></div>`;
+    return;
+  }
+  if(!allMet()){
+    const falta=TESTEMUNHAS.length-S.met.length;
+    $("t-solucao").innerHTML=`<div class="stack-lg">
+     <div class="stack"><h2>Acusação</h2></div>
+     <div class="panel seal">${seal(false)}<div class="stack"><span class="stamp">Aba trancada</span>
+      <p>A acusação só se abre depois que as seis testemunhas forem ouvidas. ${falta===1?"Falta 1 depoimento.":`Faltam ${falta} depoimentos.`}</p>
+      <div class="btnrow"><a class="btn" href="#depoimentos" style="text-decoration:none">Ir para Depoimentos</a></div></div></div>
+    </div>`;
+    return;
+  }
+  const qs=PERGUNTAS.map(p=>`<fieldset><legend>${p.q}</legend>${p.o.map((o,j)=>
+    `<label class="opt"><input type="radio" name="${p.id}" value="${j}" ${S.answers[p.id]===j?"checked":""}><span>${o}</span></label>`).join("")}</fieldset>`).join("");
+  $("t-solucao").innerHTML=`<div class="stack-lg">
+   <div class="stack"><h2>Acusação</h2><p class="muted">Responda as quatro perguntas. Quando todas estiverem certas, a carta lacrada de Aurora se abre.</p></div>
+   <div class="stack-lg">${qs}</div>
+   <div class="stack"><div class="btnrow"><button class="btn" type="button" id="acusar" ${Object.keys(S.answers).length<PERGUNTAS.length?"disabled":""}>Fazer acusação</button></div>
+    <p class="msg" role="status">${S.result}</p></div>
+   <div class="panel stack"><span class="stamp">Sem saída</span>
+    <p class="muted">Se o grupo travar, Helena lê o gabarito e a carta. Isso encerra o jogo.</p>
+    <div class="btnrow">${S.confirmGive
+      ?`<button class="btn wax" type="button" id="give2">Sim, ler o gabarito</button><button class="btn ghost" type="button" id="giveno">Continuar investigando</button>`
+      :`<button class="btn ghost" type="button" id="give1">Desistir e ler o gabarito</button>`}</div></div>
+  </div>`;
+}
+
+function renderNav(){const f=TESTEMUNHAS.length-S.met.length;$("solbadge").textContent=done()||!f?"":"trancada";}
+function renderAll(){renderNav();renderCaso();renderDep();renderProvas();renderHelena();renderSolucao();}
+
+/* ---------- navegação ---------- */
+const TABS=["caso","depoimentos","provas","helena","solucao"];
+function show(){
+  let h=(location.hash||"#caso").slice(1); if(!TABS.includes(h))h="caso";
+  TABS.forEach(t=>{$("t-"+t).hidden=t!==h});
+  document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.t===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",show);
+
+/* ---------- ações ---------- */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  let re=true;
+  if(b.dataset.w!==undefined){const i=+b.dataset.w;S.open=S.open===i?null:i;}
+  else if(b.dataset.reg!==undefined){const i=+b.dataset.reg;if(!S.met.includes(i)){S.met.push(i);TESTEMUNHAS[i].c.forEach(c=>{if(!S.found.includes(c))S.found.push(c)});}}
+  else if(b.dataset.sel){const id=b.dataset.sel;S.sel=S.sel.includes(id)?S.sel.filter(x=>x!==id):S.sel.concat(id);S.msg="";}
+  else if(b.id==="limpar"){S.sel=[];S.msg="";}
+  else if(b.id==="testar"){
+    const hit=DEDUCOES.findIndex(d=>d.k.length===S.sel.length&&d.k.every(k=>S.sel.includes(k)));
+    if(hit<0)S.msg="Essas pistas não se explicam juntas. Tente outra combinação.";
+    else if(S.unlocked.includes(hit))S.msg="Você já descobriu essa ligação.";
+    else{S.unlocked.push(hit);S.msg="Ligação confirmada: "+DEDUCOES[hit].t;S.sel=[];}
+  }
+  else if(b.dataset.hint!==undefined){if(+b.dataset.hint===S.hints)S.hints++;}
+  else if(b.id==="acusar"){
+    S.attempts++;
+    const ok=PERGUNTAS.filter(p=>S.answers[p.id]===p.c).length;
+    if(ok===PERGUNTAS.length){S.solved=true;S.result="";}
+    else S.result=ok+" de "+PERGUNTAS.length+" respostas certas. Revise as provas e tente de novo.";
+  }
+  else if(b.id==="give1"){S.confirmGive=true;}
+  else if(b.id==="giveno"){S.confirmGive=false;}
+  else if(b.id==="give2"){S.gaveUp=true;S.confirmGive=false;}
+  else if(b.id==="reset1"){S.confirmReset=true;}
+  else if(b.id==="resetno"){S.confirmReset=false;}
+  else if(b.id==="reset2"){S=fresh();}
+  else re=false;
+  if(re){save();const y=scrollY;renderAll();scrollTo(0,y);}
+});
+document.addEventListener("change",e=>{
+  if(e.target.type==="radio"){S.answers[e.target.name]=+e.target.value;S.result="";save();const a=$("acusar");if(a)a.disabled=Object.keys(S.answers).length<PERGUNTAS.length;}
+});
+document.addEventListener("input",e=>{if(e.target.id==="notas"){S.notes=e.target.value;save();}});
+
+renderAll();show();
+</script>
