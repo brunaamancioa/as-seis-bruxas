@@ -242,7 +242,7 @@ function renderCaso(){
     <p>O caso chegou a ser comentado nos jornais, mas nunca foi solucionado. Entre os pertences encontrados estava uma pequena caixa de madeira, com uma lua crescente entalhada embaixo e as letras “I.L.”, e com a inscrição: “Quando a última lua desaparecer, a verdade encontrará seu caminho.”</p>
    </div></div>
   <div class="stack"><h2>As seis desaparecidas</h2><div class="women">${
-   MULHERES.map((m,i)=>`<article class="woman"><div class="whead"><img class="foto" src="fotos/${m.f}.jpg" width="72" height="72" alt="Retrato de ${m.n}"><div><span class="nm">${m.n}</span><span class="meta">${ORD[i]} mulher desaparecida · ${m.i} anos · ${m.b}</span></div></div><p>${m.o}</p><p class="last"><b>Última informação:</b> ${m.u}</p></article>`).join("")}</div></div>
+   MULHERES.map((m,i)=>`<article class="woman"><div class="whead"><img class="foto" src="${m.f}.jpg" width="72" height="72" alt="Retrato de ${m.n}"><div><span class="nm">${m.n}</span><span class="meta">${ORD[i]} mulher desaparecida · ${m.i} anos · ${m.b}</span></div></div><p>${m.o}</p><p class="last"><b>Última informação:</b> ${m.u}</p></article>`).join("")}</div></div>
   <div class="panel stack"><span class="stamp">Como jogar</span>
    <p>Ouça as seis testemunhas na aba Depoimentos e registre as pistas de cada uma. Na aba Provas, ligue pistas para chegar a conclusões. Se travar, peça uma dica à Helena. A aba Solução só se abre depois que as seis testemunhas forem ouvidas. Aí é hora de fazer sua acusação.</p></div>
   </div>`;
@@ -253,7 +253,7 @@ function renderDep(){
   $("t-depoimentos").innerHTML=`<div class="stack"><div><h2>As seis testemunhas</h2><p class="muted">${n} de 6 ouvidas.${n===6?" A aba Solução está aberta.":` Faltam ${6-n} para abrir a aba Solução.`}</p></div>${
   TESTEMUNHAS.map((t,i)=>{const met=S.met.includes(i),op=S.open===i;
    return `<div class="witness"><button class="head" type="button" data-w="${i}" aria-expanded="${op}">
-     <img class="foto foto-sm" src="fotos/${t.foto}.jpg" width="56" height="56" alt="Retrato de ${t.n}"><div class="who"><b>${t.n}, ${t.f}</b><span>${t.i} anos. ${t.r}</span></div>
+     <img class="foto foto-sm" src="${t.foto}.jpg" width="56" height="56" alt="Retrato de ${t.n}"><div class="who"><b>${t.n}, ${t.f}</b><span>${t.i} anos. ${t.r}</span></div>
      <span class="tag ${met?"done":""}">${met?"Registrado":"Ouvir"}</span></button>
     ${op?`<div class="body"><p class="quote">“${t.q}”</p>
       <div class="btnrow"><button class="btn" type="button" data-reg="${i}" ${met?"disabled":""}>${met?"Pistas já registradas":"Registrar pistas"}</button></div></div>`:""}</div>`}).join("")}</div>`;
@@ -301,7 +301,7 @@ function renderSolucao(){
     $("t-solucao").innerHTML=`<div class="stack-lg">
      <div class="stack"><span class="stamp">${S.solved?"Caso resolvido":"Gabarito aberto"}</span><h2>${S.solved?"A verdade encontrou seu caminho":"A verdade, por Helena"}</h2>
       ${S.solved?`<p>Você respondeu certo em ${S.attempts} ${S.attempts>1?"tentativas":"tentativa"} e usou ${S.hints} de 3 dicas.</p>`:""}</div>
-     <figure class="gabfoto"><img src="fotos/seis.jpg" width="1200" height="675" alt="As seis mulheres de costas, lado a lado, diante de uma porta de madeira"><figcaption>“Nenhuma de nós ficará para trás.”</figcaption></figure>
+     <figure class="gabfoto"><img src="seis.jpg" width="1200" height="675" alt="As seis mulheres de costas, lado a lado, diante de uma porta de madeira"><figcaption>“Nenhuma de nós ficará para trás.”</figcaption></figure>
      <div class="panel stack"><div class="seal">${seal(true)}<span class="stamp">Carta lacrada, agora aberta</span></div><p class="quote">“${CARTA}”</p></div>
      <div class="gab panel"><dl>${GAB.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join("")}</dl></div>
      <div class="btnrow">${S.confirmReset
