@@ -62,6 +62,11 @@ section.tab{padding-block:20px}
 .gabfoto{margin:0;display:flex;flex-direction:column;gap:8px}
 .gabfoto img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line)}
 .gabfoto figcaption{font-style:italic;text-align:center;color:var(--muted)}
+.tent{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tentdots{display:flex;gap:8px}
+.tentdots span{width:14px;height:14px;border-radius:50%;background:var(--moon)}
+.tentdots span.gasta{background:none;border:1.5px solid var(--line)}
+.tent p{margin:0}
 .woman .nm{font-family:var(--display);font-size:16px}
 .woman .meta{font-family:var(--stamp);font-size:.78rem;color:var(--fg)}
 .woman .last{font-size:.92rem;border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
@@ -219,12 +224,14 @@ const GAB=[
 
 /* ---------- estado ---------- */
 const KEY="seis-bruxas-v1";
-const fresh=()=>({found:["caixa"],met:[],open:null,hints:0,notes:"",unlocked:[],sel:[],msg:"",attempts:0,answers:{},result:"",solved:false,gaveUp:false,confirmGive:false,confirmReset:false});
+const fresh=()=>({found:["caixa"],met:[],open:null,hints:0,notes:"",unlocked:[],sel:[],msg:"",attempts:0,answers:{},result:"",solved:false,gaveUp:false,lost:false,confirmGive:false,confirmReset:false});
 let S=fresh();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $=id=>document.getElementById(id);
-const done=()=>S.solved||S.gaveUp;
+const MAX_TENT=3;
+const restam=()=>Math.max(0,MAX_TENT-S.attempts);
+const done=()=>S.solved||S.gaveUp||S.lost;
 const allMet=()=>S.met.length===TESTEMUNHAS.length;
 
 /* ---------- peças ---------- */
@@ -244,7 +251,7 @@ function renderCaso(){
   <div class="stack"><h2>As seis desaparecidas</h2><div class="women">${
    MULHERES.map((m,i)=>`<article class="woman"><div class="whead"><img class="foto" src="${m.f}.jpg" width="72" height="72" alt="Retrato de ${m.n}"><div><span class="nm">${m.n}</span><span class="meta">${ORD[i]} mulher desaparecida · ${m.i} anos · ${m.b}</span></div></div><p>${m.o}</p><p class="last"><b>Última informação:</b> ${m.u}</p></article>`).join("")}</div></div>
   <div class="panel stack"><span class="stamp">Como jogar</span>
-   <p>Ouça as seis testemunhas na aba Depoimentos e registre as pistas de cada uma. Na aba Provas, ligue pistas para chegar a conclusões. Se travar, peça uma dica à Helena. A aba Solução só se abre depois que as seis testemunhas forem ouvidas. Aí é hora de fazer sua acusação.</p></div>
+   <p>Ouça as seis testemunhas na aba Depoimentos e registre as pistas de cada uma. Na aba Provas, ligue pistas para chegar a conclusões. Se travar, peça uma dica à Helena. A aba Solução só se abre depois que as seis testemunhas forem ouvidas. Aí é hora de fazer sua acusação, mas vocês só têm 3 tentativas. Se errarem as três, o caso é arquivado e Helena revela a verdade.</p></div>
   </div>`;
 }
 
@@ -299,7 +306,8 @@ function renderHelena(){
 function renderSolucao(){
   if(done()){
     $("t-solucao").innerHTML=`<div class="stack-lg">
-     <div class="stack"><span class="stamp">${S.solved?"Caso resolvido":"Gabarito aberto"}</span><h2>${S.solved?"A verdade encontrou seu caminho":"A verdade, por Helena"}</h2>
+     <div class="stack"><span class="stamp">${S.solved?"Caso resolvido":S.lost?"Caso arquivado":"Gabarito aberto"}</span><h2>${S.solved?"A verdade encontrou seu caminho":S.lost?"As tentativas acabaram":"A verdade, por Helena"}</h2>
+      ${S.lost?`<p>Vocês usaram as ${MAX_TENT} tentativas sem acertar todas as respostas. O caso volta para a gaveta, e Helena conta o que realmente aconteceu.</p>`:""}
       ${S.solved?`<p>Você respondeu certo em ${S.attempts} ${S.attempts>1?"tentativas":"tentativa"} e usou ${S.hints} de 3 dicas.</p>`:""}</div>
      <figure class="gabfoto"><img src="seis.jpg" width="1200" height="675" alt="As seis mulheres de costas, lado a lado, diante de uma porta de madeira"><figcaption>“Nenhuma de nós ficará para trás.”</figcaption></figure>
      <div class="panel stack"><div class="seal">${seal(true)}<span class="stamp">Carta lacrada, agora aberta</span></div><p class="quote">“${CARTA}”</p></div>
@@ -322,7 +330,8 @@ function renderSolucao(){
   const qs=PERGUNTAS.map(p=>`<fieldset><legend>${p.q}</legend>${p.o.map((o,j)=>
     `<label class="opt"><input type="radio" name="${p.id}" value="${j}" ${S.answers[p.id]===j?"checked":""}><span>${o}</span></label>`).join("")}</fieldset>`).join("");
   $("t-solucao").innerHTML=`<div class="stack-lg">
-   <div class="stack"><h2>Acusação</h2><p class="muted">Responda as quatro perguntas. Quando todas estiverem certas, a carta lacrada de Aurora se abre.</p></div>
+   <div class="stack"><h2>Acusação</h2><p class="muted">Responda as quatro perguntas. Quando todas estiverem certas, a carta lacrada de Aurora se abre.</p>
+    <div class="panel tent"><span class="stamp">Tentativas</span><div class="tentdots" aria-hidden="true">${Array.from({length:MAX_TENT},(_,k)=>`<span class="${k<S.attempts?"gasta":""}"></span>`).join("")}</div><p>${restam()===1?"<b>Última tentativa.</b> Se errar, o caso é arquivado.":`Restam ${restam()} de ${MAX_TENT}.`}</p></div></div>
    <div class="stack-lg">${qs}</div>
    <div class="stack"><div class="btnrow"><button class="btn" type="button" id="acusar" ${Object.keys(S.answers).length<PERGUNTAS.length?"disabled":""}>Fazer acusação</button></div>
     <p class="msg" role="status">${S.result}</p></div>
@@ -366,7 +375,8 @@ document.addEventListener("click",e=>{
     S.attempts++;
     const ok=PERGUNTAS.filter(p=>S.answers[p.id]===p.c).length;
     if(ok===PERGUNTAS.length){S.solved=true;S.result="";}
-    else S.result=ok+" de "+PERGUNTAS.length+" respostas certas. Revise as provas e tente de novo.";
+    else if(S.attempts>=MAX_TENT){S.lost=true;S.result="";S.confirmGive=false;}
+    else S.result=ok+" de "+PERGUNTAS.length+" respostas certas. "+(restam()===1?"Resta só 1 tentativa.":"Restam "+restam()+" tentativas.")+" Revise as provas antes de acusar de novo.";
   }
   else if(b.id==="give1"){S.confirmGive=true;}
   else if(b.id==="giveno"){S.confirmGive=false;}
